@@ -2,7 +2,7 @@
 
 **Показывает, что именно изменено в прошивке ЭБУ.** Перетащите два файла `.bin` и получите понятный ответ: сколько отличий, где они и задеты ли только калибровки или ещё и код программы.
 
-**[⬇ Скачать для Windows](https://github.com/buban199/BIN-tuning-Compare/releases/latest/download/BinCompare.exe)** &nbsp;·&nbsp; [Все версии](https://github.com/buban199/BIN-tuning-Compare/releases) &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [English](README.md)
+**[⬇ Скачать для Windows](https://github.com/buban199/BIN-tuning-Compare/raw/main/download/BinCompare.exe)** &nbsp;·&nbsp; версия 1.60 &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [English](README.md)
 
 Один файл `.exe`, около 6 МБ. Установка не нужна. Windows 10 и 11, 64 бита.
 
@@ -50,7 +50,7 @@
 
 - Программа только читает ваши прошивки и ничего в них не меняет.
 - Файлы никуда не отправляются, всё происходит на вашем компьютере.
-- Цифровой подписи у `.exe` пока нет, поэтому при первом запуске Windows SmartScreen может показать предупреждение. Контрольная сумма SHA-256 каждой версии указана на [странице выпуска](https://github.com/buban199/BIN-tuning-Compare/releases).
+- Цифровой подписи у `.exe` пока нет, поэтому при первом запуске Windows SmartScreen может показать предупреждение. Скачанный файл можно сверить с [контрольной суммой SHA-256](download/BinCompare.exe.sha256).
 
 Bin Compare показывает отличия. Она не редактирует прошивки, не исправляет контрольные суммы и не называет карты.
 

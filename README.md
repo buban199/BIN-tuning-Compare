@@ -2,7 +2,7 @@
 
 **See exactly what was changed in an ECU firmware file.** Drop in two `.bin` files and get a plain answer: how much differs, where, and whether only the calibration was touched or the program code as well.
 
-**[⬇ Download for Windows](https://github.com/buban199/BIN-tuning-Compare/releases/latest/download/BinCompare.exe)** &nbsp;·&nbsp; [All versions](https://github.com/buban199/BIN-tuning-Compare/releases) &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [Описание на русском](README.ru.md)
+**[⬇ Download for Windows](https://github.com/buban199/BIN-tuning-Compare/raw/main/download/BinCompare.exe)** &nbsp;·&nbsp; version 1.60 &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [Описание на русском](README.ru.md)
 
 One small `.exe`, about 6 MB. No installation. Windows 10 and 11, 64-bit.
 
@@ -54,7 +54,7 @@ The interface is in English and Russian. If it opens in Russian, press **Нас�
 
 - The program only reads your firmware files and never changes them.
 - It does not send your files anywhere. Everything runs on your computer.
-- The `.exe` is not digitally signed yet, so Windows SmartScreen may warn you on the first run. The SHA-256 checksum of each version is on its [release page](https://github.com/buban199/BIN-tuning-Compare/releases).
+- The `.exe` is not digitally signed yet, so Windows SmartScreen may warn you on the first run. You can check the download against its [SHA-256 checksum](download/BinCompare.exe.sha256).
 
 Bin Compare shows differences. It does not edit firmware, fix checksums or name the maps.
 
