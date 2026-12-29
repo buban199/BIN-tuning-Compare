@@ -2,7 +2,7 @@
 
 **See exactly what was changed in an ECU firmware file.** Drop in two `.bin` files and get a plain answer: how much differs, where, and whether only the calibration was touched or the program code as well.
 
-**[⬇ Download for Windows](https://github.com/buban199/BIN-tuning-Compare/raw/main/download/BinCompare.exe)** &nbsp;·&nbsp; version 1.65 &nbsp;·&nbsp; [Website](https://torquexpertsd.com/) &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [Описание на русском](README.ru.md)
+**[⬇ Download for Windows](https://github.com/buban199/BIN-tuning-Compare/raw/main/download/BinCompare.exe)** &nbsp;·&nbsp; version 1.66 &nbsp;·&nbsp; [Website](https://torquexpertsd.com/) &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [Описание на русском](README.ru.md)
 
 One small `.exe`, under 7 MB. No installation. Windows 10 and 11, 64-bit.
 
@@ -69,14 +69,15 @@ The split into calibration and code is shown when the file contains a layout the
 2. Drop two `.bin` files into the window.
 3. Read the result. Double-click a change to see its bytes.
 
-The interface is in English and Russian. If it opens in Russian, press **Настройки** at the top right and choose **English**. There are dark and light themes.
+The interface is in English and Russian. On the first start it follows the language of Windows: Russian on a Russian system, English on any other. You can change it in **Settings**, and the choice is remembered. There are dark and light themes.
 
 ![Light theme](screenshots/light.png)
 
-## What is new in 1.65
+## What is new in 1.66
 
 Since 1.60:
 
+- Picks English or Russian by the language of Windows on the first start
 - Reads more ECUs: Delphi DCM6.2 and DCM7.1AP, BMW Siemens MSV80, PSA MEV17.4, BMW/MINI MED17.2, EDC15P+, EDC16CP34 and more exact Simos types
 - Recognises more encrypted containers and says so
 - New Settings and About windows, with a short explanation of every option
