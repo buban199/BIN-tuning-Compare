@@ -1,55 +1,58 @@
 # Bin Compare
 
-**See exactly what was changed in an ECU firmware file.** Drop in two `.bin` files and get a plain answer: how much differs, where, and whether only the calibration was touched or the program code as well.
+Compare two ECU firmware files on Windows. Bin Compare shows which bytes changed, where they are, and how much the values changed. When it recognises the firmware layout, it also shows whether the changes affect calibration data, program code or both.
 
-**[⬇ Download for Windows](https://github.com/buban199/BIN-tuning-Compare/raw/main/download/BinCompare.exe)** &nbsp;·&nbsp; version 1.66 &nbsp;·&nbsp; [Website](https://torquexpertsd.com/) &nbsp;·&nbsp; [Telegram](https://t.me/chip_esp) &nbsp;·&nbsp; [Описание на русском](README.ru.md)
+**[Download Bin Compare 1.70 for Windows](https://github.com/buban199/BIN-tuning-Compare/releases/download/v1.70/BinCompare.exe)** · [Release notes](https://github.com/buban199/BIN-tuning-Compare/releases/tag/v1.70) · [SHA-256](download/BinCompare.exe.sha256) · [Описание на русском](README.ru.md)
 
-One small `.exe`, under 7 MB. No installation. Windows 10 and 11, 64-bit.
+Windows 10 and 11 (64-bit) · Single portable EXE under 7 MB · English and Russian
 
-![Two firmware files compared: only the calibration is changed](screenshots/simple.png)
+## Compare two files
 
-## What it does
+1. Run `BinCompare.exe`. No installation is required.
+2. Select the original firmware as **File 1** and the modified firmware as **File 2**, then click **Compare**. You can also drag both files into the window.
+3. In **Simple** mode, check the summary and the table of changes. Double-click a change to see the bytes at that address.
+4. Save the report as a TXT file or export the changed address ranges to CSV.
 
-**Compare**
+![Simple mode showing a comparison with changes in the calibration area](screenshots/simple.png)
 
-- **Answers in plain words.** "Only the calibration is changed" or "Warning: the program code is changed", with the percentage of the file that differs.
-- **Shows every change.** Address, bytes of both files, and what happened: values increased by 8% on average, bytes replaced, and so on.
-- **Tells calibration from code.** When the program knows the layout of the file, it shows which area each change is in.
-- **Maps the whole firmware.** One picture shows where the changes are.
-- **Understands virtual reads.** Blank areas that were never read are not counted as differences.
+## Explore calibration maps in 1.70
 
-**Identify**
+After comparing the files, switch to **Full → Maps**. Select a table or address range, then click a cell to see the original value, the new value and the address.
 
-- **Reads the firmware ID from inside the file.** ECU type, software numbers, dataset and calibration area, even when the file name says nothing.
-- **Puts both files side by side.** Numbers that differ are highlighted, and you can copy them or save them to TXT.
+- **Heatmap** shows increases in orange and decreases in blue. Choose **Open HEX** to inspect the underlying bytes.
+- **2D plot** compares a row or range across both files. Rotate the **3D surface** to see how the shape of a table changed.
+- **Find same %** looks for similar changes elsewhere. For example, a target of +3% with a tolerance of 0.25 percentage points matches increases from 2.75% to 3.25%.
+- **Copies** shows whether repeated tables or data blocks in the first file were changed consistently in the second.
 
-**Find**
+File 1 is the baseline. A change from 100 to 110 is +10%. Reversing the files gives about −9.1%. Values with a zero baseline are excluded from percentage searches.
 
-- **Finds the matching file in your archive.** Pick a folder and it lists identical files, files most likely based on yours, and similar ones. Subfolders are included, file names and extensions do not matter.
-- **Searches by number too.** Type a software number instead of using the one from your file.
+Table detection works on files of the same size. Bin Compare estimates table dimensions and axes from the data. It cannot determine a map’s function or convert raw values to physical units. You can still inspect changed ranges when no table is detected.
 
-**Save**
+## Inspect bytes and values
 
-- **Reports** go to TXT, and address lists go to CSV for Excel.
-- **The last pair of files** opens again at the next start.
+In **Full** mode, use `F7` and `F8` to move between changes. Search for bytes or text, set a base address, or view signed and unsigned 8-, 16- and 32-bit values in either byte order.
 
-## Two modes
+![Full mode showing both files in the hex viewer](screenshots/full.png)
 
-**Simple** shows the result and a table of changes. **Full** adds a hex view, values in 8, 16 and 32 bits, search by bytes or text, a base address and the history of comparisons.
+The overall difference is the number of changed bytes divided by the size of the larger file. For equal-sized partial reads, Bin Compare tries to skip unread regions. Check that the addresses you care about are present in both files before drawing conclusions from a zero difference.
 
-![Full mode with the hex view](screenshots/full.png)
+## Check firmware IDs
 
-## Know what firmware it is
+Open **Identification** to compare ECU types, part numbers and software versions read from the files. You can copy the results or save them as text.
 
-![Identification of two firmware files side by side](screenshots/identification.png)
+Version 1.70 reads identifiers from supported Nissan and Infiniti Hitachi files and distinguishes Ford ECU part numbers (`12A650`) from software numbers (`12K532`) when both records are present. It also checks VAG part numbers and four-digit versions against matching PCMflash filenames and TXT reports in the same folder. The displayed IDs always come from the BIN data.
 
-## Find the original for a tuned file
+![Firmware identifiers from two files side by side](screenshots/identification.png)
 
-![Search results grouped by similarity](screenshots/find-similar.png)
+## Find a matching file in your archive
+
+Select **File 1**, click **Find similar** and choose a folder. Bin Compare checks files of the same size, including those in subfolders, regardless of name or extension. You can also search by software number. A close match alone cannot establish that a file is stock.
+
+![Archive search results grouped by similarity](screenshots/find-similar.png)
 
 ## Supported firmware
 
-Any two `.bin` files can be compared byte by byte. Identification was checked on 166 different unencrypted files from a real archive, and the ECU type or a firmware number was read in every one of them. Among them:
+You can compare any two BIN files byte by byte. Identification and calibration boundaries depend on the firmware format. Examples of recognised families include the following.
 
 | Family | Examples |
 |---|---|
@@ -61,39 +64,23 @@ Any two `.bin` files can be compared byte by byte. Identification was checked on
 | Other ECUs | Marelli 4HV, Denso |
 | Gearboxes | DQ200, DQ250, DL501, AL551, AL552, ZF 8HP |
 
-The split into calibration and code is shown when the file contains a layout the program knows. Encrypted containers such as `.frf`, `.sgo`, `.mmf` and `.pcm` are recognised as encrypted: they can be compared, but their numbers cannot be read.
+Bin Compare can compare the raw bytes of encrypted containers such as `.frf`, `.sgo`, `.mmf` and `.pcm`. It cannot decrypt them or read the identifiers inside.
 
-## How to use
+## Settings and privacy
 
-1. Download `BinCompare.exe` and run it.
-2. Drop two `.bin` files into the window.
-3. Read the result. Double-click a change to see its bytes.
+- Comparisons and searches run locally. Bin Compare opens firmware files for reading only. It does not upload files, edit firmware or correct checksums.
+- On first launch, the interface uses Russian on Russian-language Windows systems and English elsewhere. **Settings** lets you change the language and switch between light and dark themes.
+- Bin Compare stores settings and the paths of the last 30 file pairs in `%APPDATA%\CompareBIN`. It tries to reopen the last pair on startup.
+- The executable is unsigned, so Windows SmartScreen may show a warning. Run `Get-FileHash .\BinCompare.exe -Algorithm SHA256` in PowerShell and compare the result with the [published checksum](download/BinCompare.exe.sha256).
 
-The interface is in English and Russian. On the first start it follows the language of Windows: Russian on a Russian system, English on any other. You can change it in **Settings**, and the choice is remembered. There are dark and light themes.
-
-![Light theme](screenshots/light.png)
-
-## What is new in 1.66
-
-Since 1.60:
-
-- Picks English or Russian by the language of Windows on the first start
-- Reads more ECUs: Delphi DCM6.2 and DCM7.1AP, BMW Siemens MSV80, PSA MEV17.4, BMW/MINI MED17.2, EDC15P+, EDC16CP34 and more exact Simos types
-- Recognises more encrypted containers and says so
-- New Settings and About windows, with a short explanation of every option
-
-## Is it safe?
-
-- The program only reads your firmware files and never changes them.
-- It does not send your files anywhere. Everything runs on your computer.
-- The `.exe` is not digitally signed yet, so Windows SmartScreen may warn you on the first run. You can check the download against its [SHA-256 checksum](download/BinCompare.exe.sha256).
-
-Bin Compare shows differences. It does not edit firmware, fix checksums or name the maps.
+![Bin Compare in the light theme](screenshots/light.png)
 
 ## Feedback
 
-Found a file it reads wrong, or missing a feature? Write on [Telegram](https://t.me/chip_esp) or open an [issue](https://github.com/buban199/BIN-tuning-Compare/issues). Please do not attach firmware you have no right to share.
+[Open an issue](https://github.com/buban199/BIN-tuning-Compare/issues) or contact TorqueXpert on [Telegram](https://t.me/chip_esp). Only share firmware you have permission to distribute.
 
 ---
 
-By TorqueXpert. This repository holds the ready program and its description, the source code is not published. Licences of the components it uses are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt). Names of ECUs and manufacturers belong to their owners and are used only to describe compatibility.
+[Bin Compare by TorqueXpert](https://torquexpertsd.com/) · [Third-party licences](THIRD_PARTY_LICENSES.txt)
+
+This repository distributes the Windows executable and documentation. The application source code is private. ECU and manufacturer names belong to their respective owners and are used to describe compatibility.
